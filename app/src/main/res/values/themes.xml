@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.Tugas3" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="checkboxStyle">@style/Widget.AppCompat.CompoundButton.CheckBox</item>
+        <item name="radioButtonStyle">@style/RadioButtonStyle</item>
+    </style>
+
+    <style name="Theme.Tugas3" parent="Base.Theme.Tugas3" />
+
+    <style name="RadioButtonStyle" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="buttonTint">#5B21B6</item>
+    </style>
+</resources>
