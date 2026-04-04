@@ -85,7 +85,7 @@
                     android:layout_height="52dp"
                     android:background="@drawable/bg_input_selector"
                     android:hint="Contoh: F1D02310077"
-                    android:inputType="text"
+                    android:inputType="number"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
                     android:textSize="14sp"
@@ -99,7 +99,7 @@
                     android:layout_height="wrap_content"
                     android:text="Program Studi"
                     android:textSize="13sp"
-                    android:textColor="#5C5C5C"
+                    android:textColor="#000000"
                     android:textStyle="bold"
                     android:layout_marginBottom="6dp"/>
 

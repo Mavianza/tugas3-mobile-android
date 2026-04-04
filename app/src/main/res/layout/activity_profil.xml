@@ -73,7 +73,7 @@
                     android:id="@+id/tvNimProfil"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_nim_badge"
+                    android:background="@drawable/bg_chip"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
                     android:paddingTop="4dp"

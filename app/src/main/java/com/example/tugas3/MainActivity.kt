@@ -2,22 +2,28 @@ package com.example.tugas3
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.*
+import android.widget.ArrayAdapter
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.Spinner
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
-
+import android.widget.TextView
 class MainActivity : AppCompatActivity() {
 
-    lateinit var etNama: EditText
-    lateinit var etNim: EditText
-    lateinit var spinnerProdi: Spinner
-    lateinit var rgJenisKelamin: RadioGroup
-    lateinit var rbLaki: RadioButton
-    lateinit var rbPerempuan: RadioButton
-    lateinit var cbCoding: CheckBox
-    lateinit var cbDesain: CheckBox
-    lateinit var cbFotografi: CheckBox
-    lateinit var btnTampilkan: AppCompatButton
+    private lateinit var etNama: EditText
+    private lateinit var etNim: EditText
+    private lateinit var spinnerProdi: Spinner
+    private lateinit var rgJenisKelamin: RadioGroup
+    private lateinit var rbLaki: RadioButton
+    private lateinit var rbPerempuan: RadioButton
+    private lateinit var cbCoding: CheckBox
+    private lateinit var cbDesain: CheckBox
+    private lateinit var cbFotografi: CheckBox
+    private lateinit var btnTampilkan: AppCompatButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +40,14 @@ class MainActivity : AppCompatActivity() {
         cbFotografi = findViewById(R.id.cbFotografi)
         btnTampilkan = findViewById(R.id.btnTampilkan)
 
+        setupSpinner()
+
+        btnTampilkan.setOnClickListener {
+            if (validasi()) kirimData()
+        }
+    }
+
+    private fun setupSpinner() {
         val prodiList = listOf(
             "Pilih Program Studi",
             "Teknik Informatika",
@@ -48,19 +62,22 @@ class MainActivity : AppCompatActivity() {
             "Sosiologi"
         )
 
-        val adapter = ArrayAdapter(
+        val adapter = object : ArrayAdapter<String>(
             this,
             android.R.layout.simple_spinner_item,
             prodiList
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinnerProdi.adapter = adapter
-
-        btnTampilkan.setOnClickListener {
-            if (validasi()) {
-                kirimData()
+        ) {
+            override fun getView(position: Int, convertView: android.view.View?, parent: android.view.ViewGroup): android.view.View {
+                val view = super.getView(position, convertView, parent)
+                val tv = view.findViewById<TextView>(android.R.id.text1)
+                tv.setTextColor(android.graphics.Color.parseColor("#1A1A1A"))
+                tv.textSize = 14f
+                return view
             }
         }
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerProdi.adapter = adapter
     }
 
     private fun validasi(): Boolean {
@@ -72,47 +89,37 @@ class MainActivity : AppCompatActivity() {
             etNama.requestFocus()
             return false
         }
-
         if (nim.isEmpty()) {
             etNim.error = "NIM tidak boleh kosong"
             etNim.requestFocus()
             return false
         }
-
         if (spinnerProdi.selectedItemPosition == 0) {
             Toast.makeText(this, "Pilih program studi terlebih dahulu", Toast.LENGTH_SHORT).show()
             return false
         }
-
         if (rgJenisKelamin.checkedRadioButtonId == -1) {
             Toast.makeText(this, "Pilih jenis kelamin terlebih dahulu", Toast.LENGTH_SHORT).show()
             return false
         }
-
         if (!cbCoding.isChecked && !cbDesain.isChecked && !cbFotografi.isChecked) {
             Toast.makeText(this, "Pilih minimal satu hobi", Toast.LENGTH_SHORT).show()
             return false
         }
-
         return true
     }
 
     private fun kirimData() {
-        val nama = etNama.text.toString().trim()
-        val nim = etNim.text.toString().trim()
-        val prodi = spinnerProdi.selectedItem.toString()
-        val jenisKelamin = if (rbLaki.isChecked) "Laki-laki" else "Perempuan"
-
         val hobi = mutableListOf<String>()
         if (cbCoding.isChecked) hobi.add("Coding")
         if (cbDesain.isChecked) hobi.add("Desain")
         if (cbFotografi.isChecked) hobi.add("Fotografi")
 
         val userData = UserData(
-            nama = nama,
-            nim = nim,
-            prodi = prodi,
-            jenisKelamin = jenisKelamin,
+            nama = etNama.text.toString().trim(),
+            nim = etNim.text.toString().trim(),
+            prodi = spinnerProdi.selectedItem.toString(),
+            jenisKelamin = if (rbLaki.isChecked) "Laki-laki" else "Perempuan",
             hobi = hobi
         )
 
