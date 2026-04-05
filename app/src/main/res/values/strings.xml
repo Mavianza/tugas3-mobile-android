@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">tugas3</string>
+    <string name="profil_mahasiswa">Profil Mahasiswa</string>
+    <string name="data_registrasi_kamu">Data registrasi kamu</string>
+    <string name="program_studi">Program Studi</string>
+    <string name="jenis_kelamin">Jenis Kelamin</string>
+    <string name="hobi">Hobi</string>
+    <string name="kembali">Kembali</string>
+    <string name="formulir_registrasi">Formulir Registrasi</string>
+    <string name="lengkapi_data_diri_kamu_dengan_benar">Lengkapi data diri kamu dengan benar</string>
+    <string name="nama_lengkap">Nama Lengkap</string>
+    <string name="masukkan_nama_lengkap">Masukkan nama lengkap</string>
+    <string name="nim">NIM</string>
+    <string name="contoh_f1d02310077">Contoh: F1D02310077</string>
+    <string name="tampilkan_profil">Tampilkan Profil</string>
+    <string name="fotografi">Fotografi</string>
+    <string name="desain">Desain</string>
+    <string name="coding">Coding</string>
+    <string name="perempuan">Perempuan</string>
+    <string name="laki_laki">Laki-laki</string>
 </resources>

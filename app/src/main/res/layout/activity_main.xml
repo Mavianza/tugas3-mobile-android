@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Formulir Registrasi"
+            android:text="@string/formulir_registrasi"
             android:textSize="26sp"
             android:textStyle="bold"
             android:textColor="#1A1A1A"
@@ -25,10 +25,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Lengkapi data diri kamu dengan benar"
-            android:textSize="13sp"
-            android:textColor="#9E9E9E"
-            android:layout_marginBottom="24dp"/>
+            android:layout_marginBottom="24dp"
+            android:text="@string/lengkapi_data_diri_kamu_dengan_benar"
+            android:textColor="#546E7A"
+            android:textSize="13sp" />
 
         <!-- Card Form -->
         <androidx.cardview.widget.CardView
@@ -49,7 +49,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nama Lengkap"
+                    android:text="@string/nama_lengkap"
                     android:textSize="13sp"
                     android:textColor="#5C5C5C"
                     android:textStyle="bold"
@@ -59,21 +59,22 @@
                     android:id="@+id/etNama"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
+                    android:layout_marginBottom="20dp"
+                    android:autofillHints="Mavianza"
                     android:background="@drawable/bg_input_selector"
-                    android:hint="Masukkan nama lengkap"
+                    android:hint="@string/masukkan_nama_lengkap"
                     android:inputType="textPersonName"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:textSize="14sp"
                     android:textColor="#1A1A1A"
-                    android:textColorHint="#BDBDBD"
-                    android:layout_marginBottom="20dp"/>
+                    android:textColorHint="#0277BD"
+                    android:textSize="14sp" />
 
                 <!-- NIM -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="NIM"
+                    android:text="@string/nim"
                     android:textSize="13sp"
                     android:textColor="#5C5C5C"
                     android:textStyle="bold"
@@ -83,21 +84,22 @@
                     android:id="@+id/etNim"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
+                    android:layout_marginBottom="20dp"
+                    android:autofillHints="F1D02310077"
                     android:background="@drawable/bg_input_selector"
-                    android:hint="Contoh: F1D02310077"
+                    android:hint="@string/contoh_f1d02310077"
                     android:inputType="number"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"
-                    android:textSize="14sp"
                     android:textColor="#1A1A1A"
-                    android:textColorHint="#BDBDBD"
-                    android:layout_marginBottom="20dp"/>
+                    android:textColorHint="#0277BD"
+                    android:textSize="14sp" />
 
                 <!-- Program Studi -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Program Studi"
+                    android:text="@string/program_studi"
                     android:textSize="13sp"
                     android:textColor="#000000"
                     android:textStyle="bold"
@@ -116,7 +118,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Jenis Kelamin"
+                    android:text="@string/jenis_kelamin"
                     android:textSize="13sp"
                     android:textColor="#5C5C5C"
                     android:textStyle="bold"
@@ -133,17 +135,18 @@
                         android:id="@+id/rbLaki"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Laki-laki"
+                        android:text="@string/laki_laki"
                         android:textSize="14sp"
                         android:textColor="#1A1A1A"
                         android:buttonTint="#5B21B6"
                         android:layout_marginEnd="24dp"/>
 
+
                     <RadioButton
                         android:id="@+id/rbPerempuan"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Perempuan"
+                        android:text="@string/perempuan"
                         android:textSize="14sp"
                         android:textColor="#1A1A1A"
                         android:buttonTint="#4C1D95"/>
@@ -154,7 +157,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hobi"
+                    android:text="@string/hobi"
                     android:textSize="13sp"
                     android:textColor="#5C5C5C"
                     android:textStyle="bold"
@@ -164,30 +167,33 @@
                     android:id="@+id/cbCoding"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Coding"
-                    android:textSize="14sp"
-                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="8dp"
                     android:buttonTint="#7C4DFF"
-                    android:layout_marginBottom="8dp"/>
+                    android:minHeight="48dp"
+                    android:text="@string/coding"
+                    android:textColor="#1A1A1A"
+                    android:textSize="14sp" />
 
                 <CheckBox
                     android:id="@+id/cbDesain"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Desain"
-                    android:textSize="14sp"
-                    android:textColor="#1A1A1A"
+                    android:layout_marginBottom="8dp"
                     android:buttonTint="#7C4DFF"
-                    android:layout_marginBottom="8dp"/>
+                    android:minHeight="48dp"
+                    android:text="@string/desain"
+                    android:textColor="#1A1A1A"
+                    android:textSize="14sp" />
 
                 <CheckBox
                     android:id="@+id/cbFotografi"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fotografi"
-                    android:textSize="14sp"
+                    android:buttonTint="#7C4DFF"
+                    android:minHeight="48dp"
+                    android:text="@string/fotografi"
                     android:textColor="#1A1A1A"
-                    android:buttonTint="#7C4DFF"/>
+                    android:textSize="14sp" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -198,7 +204,7 @@
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:background="@drawable/bg_button"
-            android:text="Tampilkan Profil"
+            android:text="@string/tampilkan_profil"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
